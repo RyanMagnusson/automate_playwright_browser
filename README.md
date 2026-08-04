@@ -2,47 +2,51 @@
 
 Playwright tooling to extract Pointr Dallas CEC beacon metadata and compare it against a Bluedot CSV.
 
-## Setup
+This repo has two implementations:
+
+| Folder | Stack |
+|--------|--------|
+| [`js/`](js/) | Original JavaScript (CommonJS) |
+| [`ts/`](ts/) | TypeScript rewrite (preferred) |
+
+## TypeScript (`ts/`)
 
 ```bash
+cd ts
 npm install
 npx playwright install chromium
-```
-
-Sync your Chrome login into a Playwright profile (Chrome must be quit first):
-
-```bash
-npm run chrome:debug
-```
-
-## Extract beacons
-
-```bash
+npm run chrome:debug   # quit Chrome first; syncs login profile
 npm run extract
-```
-
-Writes under `output/`:
-
-- `beacons-1X1-metadata.json`
-- `beacons-1X1-metadata.csv`
-- `beacons-api-raw.json`
-
-Optional: `npm run extract:screenshots` also saves metadata panel screenshots.
-
-## Compare to Bluedot
-
-Default Bluedot CSV path:
-
-`../bluedot_analysis/dallascec_beacons.csv`
-
-Override with `BLUEDOT_CSV=/path/to/file.csv`.
-
-```bash
 npm run compare:bluedot
 ```
 
-Writes:
+Outputs land in `ts/output/`:
 
-- `output/missing-from-bluedot.json`
-- `output/missing-from-bluedot.csv`
-- `output/missing-heatmap.html` — open in a browser for the density map
+- `beacons-1X1-metadata.json` / `.csv`
+- `beacons-api-raw.json`
+- `missing-from-bluedot.json` / `.csv`
+- `missing-heatmap.html`
+
+Typecheck: `npm run typecheck`
+
+## JavaScript (`js/`)
+
+Same scripts as before the TypeScript port:
+
+```bash
+cd js
+npm install
+npm run chrome:debug
+npm run extract
+npm run compare:bluedot
+```
+
+Outputs land in `js/output/`.
+
+## Bluedot CSV
+
+Default path (from either package):
+
+`../../bluedot_analysis/dallascec_beacons.csv`
+
+Override with `BLUEDOT_CSV=/path/to/file.csv`.

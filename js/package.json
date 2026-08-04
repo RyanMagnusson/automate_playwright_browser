@@ -1,7 +1,7 @@
 {
-  "name": "automate_browser",
+  "name": "automate-browser-js",
   "version": "1.0.0",
-  "description": "Extract Pointr beacon metadata via Playwright",
+  "description": "JS Playwright tooling for Pointr beacon extract / Bluedot compare",
   "main": "scripts/extract-beacons.js",
   "scripts": {
     "chrome:debug": "bash scripts/launch-chrome-debug.sh",

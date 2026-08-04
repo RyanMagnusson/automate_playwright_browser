@@ -1,0 +1,27 @@
+{
+  "name": "automate-browser-ts",
+  "version": "1.0.0",
+  "description": "TypeScript Playwright tooling for Pointr beacon extract / Bluedot compare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "chrome:debug": "bash scripts/launch-chrome-debug.sh",
+    "extract": "tsx src/extract-beacons.ts",
+    "extract:sample": "LIMIT=5 tsx src/extract-beacons.ts",
+    "extract:screenshots": "SCREENSHOTS=1 tsx src/extract-beacons.ts",
+    "compare:bluedot": "tsx src/compare-bluedot.ts",
+    "probe": "tsx src/probe-beacons.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "^1.62.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
