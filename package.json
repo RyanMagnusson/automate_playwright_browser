@@ -1,0 +1,20 @@
+{
+  "name": "automate_browser",
+  "version": "1.0.0",
+  "description": "Extract Pointr beacon metadata via Playwright",
+  "main": "scripts/extract-beacons.js",
+  "scripts": {
+    "chrome:debug": "bash scripts/launch-chrome-debug.sh",
+    "extract": "node scripts/extract-beacons.js",
+    "extract:sample": "LIMIT=5 node scripts/extract-beacons.js",
+    "extract:screenshots": "SCREENSHOTS=1 node scripts/extract-beacons.js",
+    "compare:bluedot": "node scripts/compare-bluedot.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.62.1"
+  }
+}
